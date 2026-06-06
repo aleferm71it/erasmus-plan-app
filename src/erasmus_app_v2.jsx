@@ -32,7 +32,7 @@ async function generateDocx(resultText, sedi, studentName) {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
-    if (line.startsWith("## ")) { children.push(new Paragraph({ children: [new TextRun({ text: line.replace(/^## /, "").replace(/[^\x00-\xFF]/g, ""), bold: true, size: 26, color: "1A3A6B" })], spacing: { before: 320, after: 120 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "C8A84B", space: 2 } } })); i++; continue; }
+    if (line.startsWith("## ")) { children.push(new Paragraph({ children: [new TextRun({ text: line.replace(/^## /, ""), bold: true, size: 26, color: "1A3A6B" })], spacing: { before: 320, after: 120 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "C8A84B", space: 2 } } })); i++; continue; }
     if (line.startsWith("### ")) { children.push(new Paragraph({ children: [new TextRun({ text: line.replace(/^### /, ""), bold: true, size: 22, color: "8A6A20" })], spacing: { before: 200, after: 80 } })); i++; continue; }
     if (line.startsWith("|") && i + 1 < lines.length && lines[i + 1].startsWith("|---")) {
       const hdrs = line.split("|").map(c=>c.trim()).filter((_,idx,a)=>idx>0&&idx<a.length-1);
