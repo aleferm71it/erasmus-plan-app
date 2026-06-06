@@ -11,9 +11,6 @@ function loadDocx() {
   });
 }
 
-const DEFAULT_SEDI = [];
-const DEFAULT_ESAMI = [];
-
 async function generateDocx(resultText, sedi, studentName) {
   const D = await loadDocx();
   const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
@@ -138,8 +135,8 @@ function Label({number,text}) {
 }
 
 export default function App() {
-  const [SEDI, setSedi] = useState(DEFAULT_SEDI);
-  const [allEsami, setAllEsami] = useState(DEFAULT_ESAMI);
+  const [SEDI, setSedi] = useState([]);
+  const [allEsami, setAllEsami] = useState([]);
   const [search,setSearch]=useState("");
   const [selectedSedi,setSelectedSedi]=useState([]);
   const [studentName,setStudentName]=useState("");
@@ -156,13 +153,11 @@ export default function App() {
       try {
         const res = await fetch('/sedi.json');
         const data = await res.json();
-        setSedi(data.sedi || DEFAULT_SEDI);
-        setAllEsami(data.esami || DEFAULT_ESAMI);
+        setSedi(data.sedi || []);
+        setAllEsami(data.esami || []);
         setEsamiSelezionati(data.esami?.map((_, i) => i) || []);
       } catch (err) {
         console.error('Errore nel caricamento dati:', err);
-        setSedi(DEFAULT_SEDI);
-        setAllEsami(DEFAULT_ESAMI);
       }
     };
     fetchData();
