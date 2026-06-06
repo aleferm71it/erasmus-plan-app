@@ -135,8 +135,6 @@ function Label({number,text}) {
 }
 
 export default function App() {
-  const [SEDI, setSedi] = useState([]);
-  const [allEsami, setAllEsami] = useState([]);
   const [search,setSearch]=useState("");
   const [selectedSedi,setSelectedSedi]=useState([]);
   const [studentName,setStudentName]=useState("");
@@ -149,20 +147,7 @@ export default function App() {
   const [esamiSelezionati,setEsamiSelezionati]=useState([]);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch('/sedi.json');
-        const data = await res.json();
-        setSedi(data.sedi || []);
-        setAllEsami(data.esami || []);
-        setEsamiSelezionati(data.esami?.map((_, i) => i) || []);
-      } catch (err) {
-        console.error('Errore nel caricamento dati:', err);
-      }
-    };
-    fetchData();
-    const interval = setInterval(fetchData, 3600000);
-    return () => clearInterval(interval);
+    setEsamiSelezionati(allEsami.map((_, i) => i));
   }, []);
 
   const paesi=["Tutti",...Array.from(new Set(SEDI.map(s=>s.paese))).sort()];

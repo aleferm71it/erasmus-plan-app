@@ -1,0 +1,99 @@
+🌍 ERASMUS+ PLAN MANAGER - ISTRUZIONI
+=====================================
+
+CONTENUTO DELLA CARTELLA:
+- erasmus_web.py
+- sedi_data.json
+- ISTRUZIONI.txt (questo file)
+
+=====================================
+PER LANCIARE L'APP
+=====================================
+
+SU MAC:
+------
+1. Apri il Terminale (Cmd + Spazio → digita "Terminale")
+
+2. Naviga nella cartella dove hai i file:
+   cd /percorso/della/cartella
+
+3. Lancia il server:
+   python3 erasmus_web.py
+
+4. Apri Safari e vai a:
+   http://localhost:8000
+
+5. Per fermare il server: Ctrl + C nel Terminale
+
+
+SU WINDOWS:
+----------
+1. Apri PowerShell
+
+2. Naviga nella cartella dove hai i file:
+   cd C:\percorso\della\cartella
+
+3. Lancia il server:
+   python erasmus_web.py
+
+   (Se non funziona, prova: py erasmus_web.py)
+
+4. Apri Chrome/Edge e vai a:
+   http://localhost:8000
+
+5. Per fermare il server: Ctrl + C nel PowerShell
+
+
+=====================================
+COME USARE L'APP
+=====================================
+
+✅ AGGIUNGI SEDE
+   - Clicca il bottone "➕ Aggiungi Sede"
+   - Compila i dati (Paese, Università, Lingua, Livello, Mesi)
+   - Clicca "Salva"
+
+✏️ MODIFICA
+   - Clicca su una riga della tabella per selezionarla
+   - Clicca "✏️ Modifica"
+   - Cambia i dati
+   - Clicca "Aggiorna"
+
+🗑️ ELIMINA
+   - Seleziona una riga
+   - Clicca "🗑️ Elimina"
+   - Conferma
+
+💾 SALVA
+   - Dopo aver fatto cambiamenti, clicca "💾 Salva"
+   - I dati vengono salvati nel file sedi_data.json
+
+
+=====================================
+PREREQUISITI
+=====================================
+
+Devi avere Python 3 installato sul tuo PC.
+
+SU MAC:
+- Mac di solito ha Python già installato
+- Se non lo hai: https://www.python.org/downloads/
+
+SU WINDOWS:
+- Scarica Python da: https://www.python.org/downloads/
+- IMPORTANTE: Durante l'installazione, SPUNTA "Add Python to PATH"
+- Se non lo fai, i comandi non funzioneranno!
+
+
+=====================================
+DOMANDE/PROBLEMI?
+=====================================
+
+Se il server non si avvia:
+1. Verifica che Python è installato: python --version (o py --version)
+2. Riprova il comando di lancio
+3. Se la porta 8000 è occupata, cambia in: python3 erasmus_web.py 9000
+   (Poi vai a http://localhost:9000)
+
+
+Buon lavoro! 🚀
